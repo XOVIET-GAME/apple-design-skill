@@ -271,10 +271,10 @@
       "updatedAt": "2026-10-18T01:49:20.032Z"
     },
     "sf-symbols": {
-      "hash": "e4d547b0a771f3c84781ad4c5b1b985458c132d7fd3f4b340b47a0262f21767a",
+      "hash": "2b0f23d204d43d5bc238500df135f39d15af456378ee9458d26d1e903bcc6d8a",
       "title": "SF Symbols",
       "url": "/design/human-interface-guidelines/sf-symbols",
-      "updatedAt": "2026-10-06T07:18:51.062Z"
+      "updatedAt": "2026-11-22T03:46:44.989Z"
     },
     "airplay": {
       "hash": "471326ba3b437bf59c4cac1b1b1cf61f41daed6b85b779a4ef1e5de44571a75d",
@@ -511,10 +511,10 @@
       "updatedAt": "2026-08-16T09:29:22.822Z"
     },
     "right-to-left": {
-      "hash": "7787f3a57d9ef8f64bab4452c8d0982aa008aea0e00dcd8038f7faae8cf58bd1",
+      "hash": "f263f5f6c68754fba6adea8b05fc6f2091097ca5340e5262181125224d8bf864",
       "title": "Right to left",
       "url": "/design/human-interface-guidelines/right-to-left",
-      "updatedAt": "2026-10-06T07:18:51.054Z"
+      "updatedAt": "2026-11-22T03:46:44.983Z"
     },
     "voiceover": {
       "hash": "2df71bc92a655121c1057e78c8a960496336380e38c70b65f84507abc2db9cac",
@@ -1046,7 +1046,7 @@
     }
   },
   "images": {},
-  "lastSync": "2026-11-15T03:31:07.884Z",
+  "lastSync": "2026-11-22T03:46:45.003Z",
   "totalPages": 174,
   "totalImages": 0
 }
