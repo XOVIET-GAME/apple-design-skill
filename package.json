@@ -4,11 +4,11 @@
   "description": "Apple Human Interface Guidelines (HIG) & Apple Design System skill for AI coding agents (Claude Code, Cursor, GitHub Copilot, Antigravity, Windsurf, Cline).",
   "main": "skills/apple-design/SKILL.md",
   "bin": {
-    "fetch-apple-hig": "./scripts/fetch-apple-hig.mjs",
+    "fetch-apple-hig": "./skills/apple-design/scripts/fetch-apple-hig.mjs",
     "audit-apple-design": "./skills/apple-design/scripts/audit-apple-design.mjs"
   },
   "scripts": {
-    "fetch-hig": "node scripts/fetch-apple-hig.mjs",
+    "fetch-hig": "node skills/apple-design/scripts/fetch-apple-hig.mjs",
     "audit": "node skills/apple-design/scripts/audit-apple-design.mjs",
     "test": "node skills/apple-design/scripts/audit-apple-design.mjs --help"
   },
@@ -39,7 +39,6 @@
     "skills/**/*",
     "SKILL.md",
     "README.md",
-    "LICENSE",
-    "scripts/**/*"
+    "LICENSE"
   ]
 }

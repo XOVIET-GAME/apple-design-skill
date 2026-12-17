@@ -8,7 +8,7 @@
 
 
 
-![A stylized representation of an iPhone Duo frame shown on top of a grid. The image is overlaid with rectangular and circular grid lines and is tinted green to subtly reflect the green in the original six-color Apple logo.](/images/com.apple.HIG/platforms-designing-for-iphone-intro@2x.png)
+![A stylized representation of an iPhone Duo frame shown on top of a grid. The image is overlaid with rectangular and circular grid lines and is tinted green to subtly reflect the green in the original six-color Apple logo.](./images/designing-for-iphone-duo/platforms-designing-for-iphone-intro_2x.png)
 
 
 
@@ -30,7 +30,7 @@ People hold iPhone Duo and set it down in a number of ways: partially folded lik
 
 
 
-![An illustration of six device poses.](/images/com.apple.HIG/designing-for-iphone-poses@2x.png)
+![An illustration of six device poses.](./images/designing-for-iphone-duo/designing-for-iphone-poses_2x.png)
 
 
 
@@ -103,7 +103,7 @@ Controls on the side include both system and app elements: the Dynamic Island, t
 
 
 
-![A diagram of the outer display on iPhone Duo. Vertical elements on the trailing edge are labeled with callouts indicating the position of the Dynamic Island, status bar, toolbar, and tab bar respectively, from top to bottom.](/images/com.apple.HIG/designing-for-iphone-tab-bar-toolbar-layout@2x.png)
+![A diagram of the outer display on iPhone Duo. Vertical elements on the trailing edge are labeled with callouts indicating the position of the Dynamic Island, status bar, toolbar, and tab bar respectively, from top to bottom.](./images/designing-for-iphone-duo/designing-for-iphone-tab-bar-toolbar-layout_2x.png)
 
 
 
@@ -111,7 +111,7 @@ When two apps share the inner display with Split View multitasking, each one pla
 
 
 
-![A diagram of two apps open in Split View multitasking on the inner display of iPhone Duo. The left and right edges of the display each have callouts indicating the area for controls on the vertical axis, and callouts indicating their corresponding apps.](/images/com.apple.HIG/designing-for-iphone-multitasking@2x.png)
+![A diagram of two apps open in Split View multitasking on the inner display of iPhone Duo. The left and right edges of the display each have callouts indicating the area for controls on the vertical axis, and callouts indicating their corresponding apps.](./images/designing-for-iphone-duo/designing-for-iphone-multitasking_2x.png)
 
 
 
@@ -133,7 +133,7 @@ Preserve frequently used actions first, like Compose in Mail or New Note in Note
 
 
 
-![Screenshots of Calculator on iPhone 16 in portrait (left) and the outer display of iPhone Duo (right). The layout for iPhone 16 places buttons in four columns of five items each, while the layout for iPhone Duo places buttons in five columns of four items each.](/images/com.apple.HIG/designing-for-iphone-calculator-full-screen@2x.png)
+![Screenshots of Calculator on iPhone 16 in portrait (left) and the outer display of iPhone Duo (right). The layout for iPhone 16 places buttons in four columns of five items each, while the layout for iPhone Duo places buttons in five columns of four items each.](./images/designing-for-iphone-duo/designing-for-iphone-calculator-full-screen_2x.png)
 
 
 
@@ -143,7 +143,7 @@ Preserve frequently used actions first, like Compose in Mail or New Note in Note
 
 
 
-![A screenshot of Mail on the inner display of iPhone Duo, with tint colors overlaid to indicate the leading and trailing panes. Callouts indicate the location of controls for the leading pane, placed directly at the top of the pane, and controls for the trailing pane, placed vertically on the trailing edge.](/images/com.apple.HIG/designing-for-iphone-pane-controls@2x.png)
+![A screenshot of Mail on the inner display of iPhone Duo, with tint colors overlaid to indicate the leading and trailing panes. Callouts indicate the location of controls for the leading pane, placed directly at the top of the pane, and controls for the trailing pane, placed vertically on the trailing edge.](./images/designing-for-iphone-duo/designing-for-iphone-pane-controls_2x.png)
 
 
 

@@ -95,23 +95,49 @@ async function fetchWithRetry(url, retries = 3, isBinary = false) {
   return null;
 }
 
+// Resolve a DocC asset reference to an absolute URL. Variant URLs are
+// usually root-absolute ("/images/com.apple.HIG/..."), which only works
+// under https://developer.apple.com/tutorials/ - returning them verbatim
+// (as the old --skip-images path did) produced dead /images/... links in
+// the generated Markdown.
+function resolveAssetUrl(remoteUrl) {
+  if (remoteUrl.startsWith("http")) return remoteUrl;
+  if (remoteUrl.startsWith("/")) {
+    return "https://developer.apple.com/tutorials" + remoteUrl;
+  }
+  return "https://developer.apple.com/" + remoteUrl;
+}
+
+// Pick a moderate-resolution variant that AI agents can still read clearly:
+// prefer the light appearance, then 2x (retina, legible diagrams/text at a
+// sane file size), falling back to 1x, and only using 3x when it is the
+// sole variant. Apple currently ships only 2x light/dark for HIG images,
+// but do not rely on array order or on 3x never appearing.
+function pickVariantUrl(ref) {
+  const variants = ref?.variants;
+  if (!variants?.length) return "";
+  const RES_PREF = { "2x": 3, "1x": 2, "3x": 1 };
+  const score = (v) => {
+    const traits = v.traits || [];
+    let s = traits.includes("light") ? 10 : 0;
+    const res = traits.find((t) => /^\d+x$/.test(t));
+    s += RES_PREF[res] ?? 0;
+    return s;
+  };
+  return [...variants].sort((a, b) => score(b) - score(a))[0]?.url || "";
+}
+
 // Download image helper with SHA-256 change detection
 const downloadedImages = new Map();
+const usedLocalPaths = new Map(); // localFilePath -> fullUrl (collision guard)
 let newImagesCount = 0;
 let unchangedImagesCount = 0;
 
 async function downloadImage(remoteUrl, pageSlug, rawIdentifier) {
-  if (SKIP_IMAGES) return remoteUrl;
   if (!remoteUrl) return "";
 
-  let fullUrl = remoteUrl;
-  if (!fullUrl.startsWith("http")) {
-    if (fullUrl.startsWith("/")) {
-      fullUrl = "https://developer.apple.com/tutorials" + fullUrl;
-    } else {
-      fullUrl = "https://developer.apple.com/" + fullUrl;
-    }
-  }
+  const fullUrl = resolveAssetUrl(remoteUrl);
+  if (SKIP_IMAGES) return fullUrl;
 
   if (downloadedImages.has(fullUrl)) {
     return downloadedImages.get(fullUrl);
@@ -127,24 +153,47 @@ async function downloadImage(remoteUrl, pageSlug, rawIdentifier) {
     }
     fileName = fileName.replace(/[^a-zA-Z0-9._-]/g, "_");
 
-    const localFilePath = join(pageImageFolder, fileName);
+    let localFilePath = join(pageImageFolder, fileName);
+    const collisionOwner = usedLocalPaths.get(localFilePath);
+    if (collisionOwner && collisionOwner !== fullUrl) {
+      // Different remote image, same basename in the same page folder:
+      // prefix a hash instead of silently overwriting the first file.
+      fileName = `${computeSha256(fullUrl).slice(0, 8)}-${fileName}`;
+      localFilePath = join(pageImageFolder, fileName);
+    }
+    usedLocalPaths.set(localFilePath, fullUrl);
     const relativeMarkdownPath = `./images/${pageSlug}/${fileName}`;
 
-    if (!existsSync(localFilePath) || FORCE) {
-      const buffer = await fetchWithRetry(fullUrl, 2, true);
-      if (buffer) {
-        const imgHash = computeSha256(buffer);
+    // Always fetch and compare hashes: Apple may replace image bytes at the
+    // same URL while the page Markdown (and its hash) stays unchanged, and
+    // an existsSync shortcut would then keep the stale local copy forever.
+    // The manifest hash is the source of truth; write only on a change (or
+    // when the local file is missing), so unchanged runs stay clean.
+    const buffer = await fetchWithRetry(fullUrl, 2, true);
+    if (buffer) {
+      const imgHash = computeSha256(buffer);
+      const prev = manifest.images[fullUrl];
+      // Compare against BOTH the manifest hash (remote changed?) and the
+      // local file's hash (local copy damaged/diverged?) before skipping.
+      let localHash = null;
+      if (existsSync(localFilePath)) {
+        try { localHash = computeSha256(readFileSync(localFilePath)); } catch { /* rewrite below */ }
+      }
+      if (localHash === imgHash && prev?.hash === imgHash && !FORCE) {
+        unchangedImagesCount++;
+      } else {
         writeFileSync(localFilePath, buffer);
         manifest.images[fullUrl] = { hash: imgHash, localPath: relativeMarkdownPath, updatedAt: new Date().toISOString() };
         newImagesCount++;
       }
     } else {
-      unchangedImagesCount++;
+      console.warn(`⚠️  Image fetch returned no data (${fullUrl}); keeping reference as-is.`);
     }
 
     downloadedImages.set(fullUrl, relativeMarkdownPath);
     return relativeMarkdownPath;
   } catch (err) {
+    console.warn(`⚠️  Image download failed (${fullUrl}): ${err.message}`);
     return fullUrl;
   }
 }
@@ -175,7 +224,7 @@ async function renderInline(items, refs, pageSlug) {
       renderedParts.push(`[${title}](${destUrl})`);
     } else if (item.type === "image") {
       const ref = refs?.[item.identifier];
-      const rawUrl = ref?.variants?.[0]?.url || "";
+      const rawUrl = pickVariantUrl(ref);
       const altText = ref?.alt || item.identifier || "Apple HIG Illustration";
       const localUrl = await downloadImage(rawUrl, pageSlug, item.identifier);
       renderedParts.push(`\n\n![${altText}](${localUrl})\n\n`);

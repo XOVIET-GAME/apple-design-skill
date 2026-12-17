@@ -32,7 +32,7 @@ jobs:
 
       - name: Run Incremental HIG Scraper
         run: |
-          node skills/apple-design/scripts/fetch-apple-hig.mjs --skip-images
+          node skills/apple-design/scripts/fetch-apple-hig.mjs
 
       - name: Check for Guidelines Changes
         id: git_diff

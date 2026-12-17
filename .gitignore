@@ -20,9 +20,11 @@ build/
 .cursor/skills-lock.json
 skills-lock.json
 
-# Local cached HIG images (fetchable via npm run fetch-hig)
-skills/apple-design/references/images/
-references/images/
+# NOTE: skills/apple-design/references/images/ is intentionally NOT ignored.
+# The weekly sync workflow downloads HIG images there and commits them, so
+# the Markdown references' local ./images/... paths resolve offline/in-repo.
+# (Previously ignored here + --skip-images in CI meant images never landed
+# in the repo and md files referenced dead root-absolute /images/... paths.)
 
 # Local external references
 product-team/

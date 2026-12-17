@@ -8,7 +8,7 @@
 
 
 
-![A sketch of the SharePlay icon. The image is overlaid with rectangular and circular grid lines and is tinted blue to subtly reflect the blue in the original six-color Apple logo.](/images/com.apple.HIG/technologies-Share-Play-intro@2x.png)
+![A sketch of the SharePlay icon. The image is overlaid with rectangular and circular grid lines and is tinted blue to subtly reflect the blue in the original six-color Apple logo.](./images/shareplay/technologies-Share-Play-intro_2x.png)
 
 
 
@@ -31,7 +31,7 @@ An activity can start in different ways: from a control in your app, from a Face
 
 
 
-![A blue button labeled 'Start Activity' with the SharePlay symbol.](/images/com.apple.HIG/shareplay-start-activity-button@2x.png)
+![A blue button labeled 'Start Activity' with the SharePlay symbol.](./images/shareplay/shareplay-start-activity-button_2x.png)
 
 
 
@@ -87,7 +87,7 @@ The *side-by-side template* is ideal for viewing or watching content together. I
 
 
 
-![An illustration representing a side-by-side shared activity in visionOS. Participants are positioned next to one another and facing a shared screen.](/images/com.apple.HIG/visionos-shareplay-side-by-side@2x.png)
+![An illustration representing a side-by-side shared activity in visionOS. Participants are positioned next to one another and facing a shared screen.](./images/shareplay/visionos-shareplay-side-by-side_2x.png)
 
 
 
@@ -95,7 +95,7 @@ The *surround template* is ideal for tabletop games and other centralized experi
 
 
 
-![An illustration representing a surround shared activity in visionOS. Participants are gathered in a circle around shared content.](/images/com.apple.HIG/visionos-shareplay-surround@2x.png)
+![An illustration representing a surround shared activity in visionOS. Participants are gathered in a circle around shared content.](./images/shareplay/visionos-shareplay-surround_2x.png)
 
 
 
@@ -103,7 +103,7 @@ The *conversational template* also groups participants around a center point, bu
 
 
 
-![An illustration representing a conversational shared activity in visionOS. Participants are positioned in a semi-circle formation around shared content.](/images/com.apple.HIG/visionos-shareplay-conversational@2x.png)
+![An illustration representing a conversational shared activity in visionOS. Participants are positioned in a semi-circle formation around shared content.](./images/shareplay/visionos-shareplay-conversational_2x.png)
 
 
 
