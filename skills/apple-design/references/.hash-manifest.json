@@ -769,10 +769,10 @@
       "updatedAt": "2026-12-17T07:44:45.391Z"
     },
     "tap-to-pay-on-iphone": {
-      "hash": "ce73945e949b4833813a685f61a4243c4261023b0b351af45408a8983e3249e7",
+      "hash": "ba16250dae0c0ac4915e5b5bd346a63f80c82031f2850543a69e161e30b23fe1",
       "title": "Tap to Pay on iPhone",
       "url": "/design/human-interface-guidelines/tap-to-pay-on-iphone",
-      "updatedAt": "2026-12-17T07:44:52.700Z"
+      "updatedAt": "2026-12-20T02:38:45.591Z"
     },
     "boxes": {
       "hash": "e82e1380daea48cbfe93d2070021bbaf88354cbfe11cb62958914dcc2e89ac62",
@@ -793,10 +793,10 @@
       "updatedAt": "2026-12-17T07:44:58.733Z"
     },
     "wallet": {
-      "hash": "2b763a3a51800a74ad58db381bb32a353fecdaba45e45ca7f7920dafe41b275d",
+      "hash": "e32219d5fe6a30a965498551e87f11ae7b5fa6896eb585ff52c5c540fed9b5ae",
       "title": "Wallet",
       "url": "/design/human-interface-guidelines/wallet",
-      "updatedAt": "2026-12-17T07:44:58.558Z"
+      "updatedAt": "2026-12-20T02:38:53.263Z"
     },
     "complications": {
       "hash": "c80575f8f67f680d740f5a32313f4ad5deb430d7e3d2e7b0f4bb4cec710ce099",
@@ -3327,7 +3327,7 @@
       "updatedAt": "2026-12-17T07:45:56.759766+00:00"
     }
   },
-  "lastSync": "2026-12-17T09:21:31.825Z",
+  "lastSync": "2026-12-20T02:38:56.700Z",
   "totalPages": 174,
   "totalImages": 456
 }
